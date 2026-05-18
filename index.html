@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Elements Fill-in-the-Blank Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            font-size: 1.05em;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .student-info-section {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border: 2px solid #667eea;
+        }
+
+        .name-input-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .name-input-group label {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #1f2937;
+            min-width: 140px;
+        }
+
+        .student-name-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 12px 15px;
+            border: 2px solid #667eea;
+            border-radius: 6px;
+            font-size: 1em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .student-name-input:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+            background: white;
+        }
+
+        .student-name-input::placeholder {
+            color: #9ca3af;
+        }
+
+        .question-container {
+            margin-bottom: 35px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .question-container.answered-correct {
+            background: #f0fdf4;
+            border-left-color: #22c55e;
+        }
+
+        .question-container.answered-incorrect {
+            background: #fef2f2;
+            border-left-color: #ef4444;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .question-text {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            font-weight: 500;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+            overflow-x: auto;
+            line-height: 1.5;
+            border: 1px solid #334155;
+        }
+
+        .blank {
+            background: #fbbf24;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+            min-width: 80px;
+            display: inline-block;
+            text-align: center;
+            cursor: text;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .input-field {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .input-field.correct {
+            border-color: #22c55e;
+            background: #f0fdf4;
+        }
+
+        .input-field.incorrect {
+            border-color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .feedback {
+            font-size: 0.9em;
+            margin-top: 8px;
+            padding: 8px 12px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #dcfce7;
+            color: #166534;
+            border-left: 3px solid #22c55e;
+        }
+
+        .feedback.incorrect {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 3px solid #ef4444;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.95em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .btn-submit {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-reset {
+            background: #e5e7eb;
+            color: #374151;
+        }
+
+        .btn-reset:hover {
+            background: #d1d5db;
+        }
+
+        .results-section {
+            display: none;
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .results-section.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .results-section h2 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: #1f2937;
+        }
+
+        .results-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .student-result-name {
+            font-size: 1.4em;
+            color: #667eea;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        .score-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .score-box {
+            text-align: center;
+        }
+
+        .score-label {
+            font-size: 0.95em;
+            opacity: 0.95;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .score-display {
+            font-size: 4em;
+            font-weight: 700;
+            margin: 15px 0;
+            letter-spacing: -2px;
+        }
+
+        .score-percentage {
+            font-size: 1.8em;
+            opacity: 0.9;
+            font-weight: 600;
+        }
+
+        .score-breakdown {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .breakdown-item {
+            padding: 20px 30px;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 200px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .breakdown-item.correct-item {
+            background: #f0fdf4;
+            border: 2px solid #22c55e;
+        }
+
+        .breakdown-item.incorrect-item {
+            background: #fef2f2;
+            border: 2px solid #ef4444;
+        }
+
+        .breakdown-label {
+            display: block;
+            font-size: 0.95em;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #1f2937;
+        }
+
+        .breakdown-count {
+            display: block;
+            font-size: 2.2em;
+            font-weight: 700;
+        }
+
+        .breakdown-item.correct-item .breakdown-count {
+            color: #22c55e;
+        }
+
+        .breakdown-item.incorrect-item .breakdown-count {
+            color: #ef4444;
+        }
+
+        .footer {
+            background: #f3f4f6;
+            padding: 20px;
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.6em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .question-container {
+                padding: 15px;
+            }
+
+            .input-field {
+                min-width: 150px;
+            }
+
+            .code-block {
+                font-size: 0.85em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 HTML Elements Test</h1>
+            <p>Fill in the missing HTML tags and attributes</p>
+        </div>
+
+        <div class="content">
+            <form id="testForm">
+                <!-- Student Name Section -->
+                <div class="student-info-section">
+                    <div class="name-input-group">
+                        <label for="studentName">Student Name:</label>
+                        <input type="text" id="studentName" class="student-name-input" placeholder="Enter your full name" required>
+                    </div>
+                </div>
+
+                <!-- Question 1: h1 tag -->
+                <div class="question-container">
+                    <span class="question-number">Question 1</span>
+                    <p class="question-text">Complete the heading tag:</p>
+                    <div class="code-block">&lt;___&gt;Welcome to my website&lt;/h1&gt;</div>
+                    <div class="input-group">
+                        <input type="text" class="input-field" data-question="1">
+                    </div>
+                    <div class="feedback" id="feedback-1"></div>
+                </div>
+
+                <!-- Question 2: style attribute with color -->
+                <div class="question-container">
+                    <span class="question-number">Question 2</span>
+                    <p class="question-text">Add the style attribute to make text red:</p>
+                    <div class="code-block">&lt;p ___&gt;This text should be red&lt;/p&gt;</div>
+                    <div class="input-group">
+                        <input type="text" class="input-field" data-question="2">
+                    </div>
+                    <div class="feedback" id="feedback-2"></div>
+                </div>
+
+                <!-- Question 3: anchor tag opening -->
+                <div class="question-container">
+                    <span class="question-number">Question 3</span>
+                    <p class="question-text">Complete the anchor tag:</p>
+                    <div class="code-block">&lt;___ href="https://example.com"&gt;Click here&lt;/a&gt;</div>
+                    <div class="input-group">
+                        <input type="text" class="input-field" data-question="3">
+                    </div>
+                    <div class="feedback" id="feedback-3"></div>
+                </div>
+
+                <!-- Question 4: target blank -->
+                <div class="question-container">
+                    <span class="question-number">Question 4</span>
+                    <p class="question-text">Make the link open in a new tab:</p>
+                    <div class="code-block">&lt;a href="https://example.com" ___&gt;Open in new tab&lt;/a&gt;</div>
+                    <div class="input-group">
+                        <input type="text" class="input-field" data-question="4">
+                    </div>
+                    <div class="feedback" id="feedback-4"></div>
+                </div>
+
+                <!-- Question 5: img src -->
+                <div class="question-container">
+                    <span class="question-number">Question 5</span>
+                    <p class="question-text">Add the source attribute to display an image:</p>
+                    <div class="code-block">&lt;img ___ alt="A beautiful landscape"&gt;</div>
+                    <div class="input-group">
+                        <input type="text" class="input-field" data-question="5">
+                    </div>
+                    <div class="feedback" id="feedback-5"></div>
+                </div>
+
+                <!-- Question 6: img alt -->
+                <div class="question-container">
+                    <span class="question-number">Question 6</span>
+                    <p class="question-text">Add the alt attribute to an image:</p>
+                    <div class="code-block">&lt;img src="photo.jpg" ___&gt;</div>
+                    <div class="input-group">
+                        <input type="text" class="input-field" data-question="6">
+                    </div>
+                    <div class="feedback" id="feedback-6"></div>
+                </div>
+
+                <!-- Question 7: paragraph tag -->
+                <div class="question-container">
+                    <span class="question-number">Question 7</span>
+                    <p class="question-text">Complete the paragraph tag:</p>
+                    <div class="code-block">&lt;___&gt;This is a paragraph of text.&lt;/p&gt;</div>
+                    <div class="input-group">
+                        <input type="text" class="input-field" data-question="7">
+                    </div>
+                    <div class="feedback" id="feedback-7"></div>
+                </div>
+
+                <!-- Question 8: hr tag -->
+                <div class="question-container">
+                    <span class="question-number">Question 8</span>
+                    <p class="question-text">Complete the horizontal rule tag:</p>
+                    <div class="code-block">&lt;___&gt;</div>
+                    <div class="input-group">
+                        <input type="text" class="input-field" data-question="8">
+                    </div>
+                    <div class="feedback" id="feedback-8"></div>
+                </div>
+
+                <!-- Question 9: marquee tag -->
+                <div class="question-container">
+                    <span class="question-number">Question 9</span>
+                    <p class="question-text">Complete the marquee tag:</p>
+                    <div class="code-block">&lt;___&gt;Scrolling text&lt;/marquee&gt;</div>
+                    <div class="input-group">
+                        <input type="text" class="input-field" data-question="9">
+                    </div>
+                    <div class="feedback" id="feedback-9"></div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="button-group">
+                    <button type="button" class="btn btn-submit" id="submitBtn">Submit Test</button>
+                    <button type="reset" class="btn btn-reset" id="resetBtn">Reset All</button>
+                </div>
+            </form>
+
+            <!-- Results Section -->
+            <div class="results-section" id="resultsSection">
+                <div class="results-header">
+                    <h2>✅ Test Completed!</h2>
+                    <p class="student-result-name" id="studentResultName"></p>
+                </div>
+                <div class="score-card">
+                    <div class="score-box">
+                        <div class="score-label">Final Score</div>
+                        <div class="score-display" id="scoreDisplay">0/9</div>
+                        <div class="score-percentage" id="scorePercentage">0%</div>
+                    </div>
+                </div>
+                <div class="score-breakdown">
+                    <div class="breakdown-item correct-item">
+                        <span class="breakdown-label">✓ Correct</span>
+                        <span class="breakdown-count" id="correctCount">0</span>
+                    </div>
+                    <div class="breakdown-item incorrect-item">
+                        <span class="breakdown-label">✗ Incorrect</span>
+                        <span class="breakdown-count" id="incorrectCount">0</span>
+                    </div>
+                </div>
+                <p class="score-message" id="scoreMessage"></p>
+                <button type="button" class="btn btn-reset" onclick="location.reload()">Retake Test</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>📚 HTML Elements Assessment | Check your answers and learn!</p>
+        </div>
+    </div>
+
+    <script>
+        const answers = {
+            1: ['h1'],
+            2: ['style="color:red"', 'style = "color:red"', 'style="color: red"'],
+            3: ['a'],
+            4: ['target="_blank"', 'target = "_blank"', 'target="_blank" ', ' target="_blank"'],
+            5: ['src="image.jpg"', 'src = "image.jpg"', 'src="image.jpg" ', ' src="image.jpg"'],
+            6: ['alt="A beautiful landscape"', 'alt="a beautiful landscape"'],
+            7: ['p'],
+            8: ['hr'],
+            9: ['marquee']
+        };
+
+        const studentNameInput = document.getElementById('studentName');
+        const inputs = document.querySelectorAll('.input-field');
+        const submitBtn = document.getElementById('submitBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const resultsSection = document.getElementById('resultsSection');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const scorePercentage = document.getElementById('scorePercentage');
+        const scoreMessage = document.getElementById('scoreMessage');
+        const studentResultName = document.getElementById('studentResultName');
+        const correctCount = document.getElementById('correctCount');
+        const incorrectCount = document.getElementById('incorrectCount');
+
+        submitBtn.addEventListener('click', checkAnswers);
+        resetBtn.addEventListener('click', resetTest);
+
+        function normalizeAnswer(answer) {
+            return answer.trim().toLowerCase().replace(/\s+/g, ' ');
+        }
+
+        function checkAnswers(e) {
+            e.preventDefault();
+
+            // Validate student name
+            const studentName = studentNameInput.value.trim();
+            if (!studentName) {
+                alert('⚠️ Please enter your name before submitting the test!');
+                studentNameInput.focus();
+                return;
+            }
+
+            // Check if any answer is filled
+            const anyAnswered = Array.from(inputs).some(input => input.value.trim() !== '');
+            if (!anyAnswered) {
+                alert('⚠️ Please answer at least one question before submitting!');
+                return;
+            }
+
+            let correct = 0;
+            let incorrect = 0;
+            let total = inputs.length;
+
+            inputs.forEach(input => {
+                const questionNum = input.dataset.question;
+                const userAnswer = input.value.trim();
+                const expectedAnswers = answers[questionNum];
+                const feedbackDiv = document.getElementById(`feedback-${questionNum}`);
+                const container = input.closest('.question-container');
+
+                const isCorrect = userAnswer !== '' && expectedAnswers.some(ans => 
+                    normalizeAnswer(ans) === normalizeAnswer(userAnswer)
+                );
+
+                if (isCorrect) {
+                    correct++;
+                    input.classList.add('correct');
+                    input.classList.remove('incorrect');
+                    feedbackDiv.textContent = '✓ Correct!';
+                    feedbackDiv.className = 'feedback show correct';
+                    container.classList.add('answered-correct');
+                    container.classList.remove('answered-incorrect');
+                } else if (userAnswer === '') {
+                    incorrect++;
+                    input.classList.remove('correct');
+                    input.classList.remove('incorrect');
+                    feedbackDiv.textContent = '⊘ No answer provided';
+                    feedbackDiv.className = 'feedback show incorrect';
+                    container.classList.remove('answered-correct');
+                    container.classList.remove('answered-incorrect');
+                } else {
+                    incorrect++;
+                    input.classList.add('incorrect');
+                    input.classList.remove('correct');
+                    feedbackDiv.textContent = `✗ Incorrect. Expected: ${expectedAnswers[0]}`;
+                    feedbackDiv.className = 'feedback show incorrect';
+                    container.classList.add('answered-incorrect');
+                    container.classList.remove('answered-correct');
+                }
+            });
+
+            // Display results with student name
+            const percentage = Math.round((correct / total) * 100);
+            scoreDisplay.textContent = `${correct}/${total}`;
+            scorePercentage.textContent = `${percentage}%`;
+            correctCount.textContent = correct;
+            incorrectCount.textContent = incorrect;
+            studentResultName.textContent = `Student: ${studentName}`;
+
+            if (percentage === 100) {
+                scoreMessage.textContent = '🎉 Perfect! Outstanding work! You have mastered all the HTML elements!';
+            } else if (percentage >= 80) {
+                scoreMessage.textContent = '🌟 Great job! You have a strong understanding. Keep practicing!';
+            } else if (percentage >= 60) {
+                scoreMessage.textContent = '👍 Good effort! Review the incorrect answers and practice more.';
+            } else if (percentage >= 40) {
+                scoreMessage.textContent = '📚 Keep studying! Review all topics carefully.';
+            } else {
+                scoreMessage.textContent = '💪 Don\'t give up! Study the material and try again.';
+            }
+
+            resultsSection.classList.add('show');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetTest() {
+            studentNameInput.value = '';
+            inputs.forEach(input => {
+                input.value = '';
+                input.classList.remove('correct', 'incorrect');
+            });
+
+            document.querySelectorAll('.feedback').forEach(feedback => {
+                feedback.classList.remove('show');
+            });
+
+            document.querySelectorAll('.question-container').forEach(container => {
+                container.classList.remove('answered-correct', 'answered-incorrect');
+            });
+
+            resultsSection.classList.remove('show');
+            studentNameInput.focus();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Allow Enter key to submit
+        inputs.forEach(input => {
+            input.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    checkAnswers(e);
+                }
+            });
+        });
+
+        // Focus on name input when page loads
+        window.addEventListener('load', () => {
+            studentNameInput.focus();
+        });
+    </script>
+</body>
+</html>
